@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-labor-contract-hero-en-dark.webp">
-  <img src="docs/assets/dsh-labor-contract-hero-en-light.webp" width="100%" alt="Banner do dsh-labor-contract: à direita, o painel das nove cláusulas do labor_check (present 9, attention 0, missing 0) sobre três escalas — período de experiência 3 / 6 meses, salário de experiência 10800.00 / 12000.00 = 90.00% com o piso de 80% marcado, e uma régua de não concorrência de 24 / 24 meses; o rodapé do cartão resume labor_batch 6 linhas para 4 problemas (vencidos 1 / a vencer 1) e labor_export 4 linhas / 566 B / sha256 3fed842f...; os valores vêm de samples/quickstart/expected/result.json">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-hero-en-light.webp" width="100%" alt="Banner do dsh-labor-contract: à direita, o painel das nove cláusulas do labor_check (present 9, attention 0, missing 0) sobre três escalas — período de experiência 3 / 6 meses, salário de experiência 10800.00 / 12000.00 = 90.00% com o piso de 80% marcado, e uma régua de não concorrência de 24 / 24 meses; o rodapé do cartão resume labor_batch 6 linhas para 4 problemas (vencidos 1 / a vencer 1) e labor_export 4 linhas / 566 B / sha256 3fed842f...; os valores vêm de samples/quickstart/expected/result.json">
 </picture>
 
 # dsh-labor-contract
@@ -44,8 +44,8 @@ Ele verifica apenas **cobertura de cláusulas, datas e proporções**: tudo roda
 - **Não serve para:** substituir um advogado; decidir validade, multas, equity, confidencialidade ou titularidade de propriedade intelectual; ler PDF, digitalizações ou DOCX diretamente (só texto); conferir o salário mínimo local, a base da previdência ou os impostos sobre a folha.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-labor-contract-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-labor-contract-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-labor-contract: uma bancada de revisão local de três níveis. 01 bancada de cláusulas — o contrato em texto simples e somente leitura passa pelo labor_check (R0); cada uma das nove cláusulas obrigatórias atravessa dois portões (palavra-chave e elemento concreto) até present / attention / missing (quickstart: 9 / 0 / 0). 02 escalas — a duração em meses completos inclusivos gera a escada do limite de experiência (menos de 3 dá 0, 3-11 dá 1, 12-35 dá 2, 36 ou mais e sem prazo determinado dão 6); o salário de experiência é comparado em centavos com o piso de 80% (1080000 deve ficar em ou acima de 960000, então exatamente 80% passa); a não concorrência é medida contra o teto de 24 meses com aviso de compensação mensal. 03 folha de problemas — employees.csv (7 colunas, 6 linhas, as_of 2026-11-02) passa pelo labor_batch (R0) e gera quatro problemas mostrados como medido versus limite; o labor_export (R1) grava essas 4 linhas como CSV RFC 4180 em $DSH_HOME/dsh-labor-contract/exports/labor-issues.csv e devolve 566 B e um sha256. Tudo local: sem rede, sem chamadas a modelos, sem aconselhamento jurídico">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-labor-contract: uma bancada de revisão local de três níveis. 01 bancada de cláusulas — o contrato em texto simples e somente leitura passa pelo labor_check (R0); cada uma das nove cláusulas obrigatórias atravessa dois portões (palavra-chave e elemento concreto) até present / attention / missing (quickstart: 9 / 0 / 0). 02 escalas — a duração em meses completos inclusivos gera a escada do limite de experiência (menos de 3 dá 0, 3-11 dá 1, 12-35 dá 2, 36 ou mais e sem prazo determinado dão 6); o salário de experiência é comparado em centavos com o piso de 80% (1080000 deve ficar em ou acima de 960000, então exatamente 80% passa); a não concorrência é medida contra o teto de 24 meses com aviso de compensação mensal. 03 folha de problemas — employees.csv (7 colunas, 6 linhas, as_of 2026-11-02) passa pelo labor_batch (R0) e gera quatro problemas mostrados como medido versus limite; o labor_export (R1) grava essas 4 linhas como CSV RFC 4180 em $DSH_HOME/dsh-labor-contract/exports/labor-issues.csv e devolve 566 B e um sha256. Tudo local: sem rede, sem chamadas a modelos, sem aconselhamento jurídico">
 </picture>
 
 ## Instalação em três passos
@@ -121,9 +121,9 @@ Reproduza o exemplo incluído e compare com o arquivo dourado:
 node samples/quickstart/run.mjs --check
 ```
 
-![Saída real de terminal do quickstart do dsh-labor-contract](docs/assets/quickstart.png)
+![Saída real de terminal do quickstart do dsh-labor-contract](https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/quickstart.png)
 
-![Saída real de terminal do quickstart do dsh-labor-contract](docs/assets/dsh-labor-contract-demo.gif)
+![Saída real de terminal do quickstart do dsh-labor-contract](https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-demo.gif)
 
 *A versão animada da mesma execução.*
 

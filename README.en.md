@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-labor-contract-hero-en-dark.webp">
-  <img src="docs/assets/dsh-labor-contract-hero-en-light.webp" width="100%" alt="dsh-labor-contract banner: on the right, the nine-clause board produced by labor_check (present 9, attention 0, missing 0) above three scales — probation 3 / 6 months, probation pay 10800.00 / 12000.00 = 90.00% with the 80% floor marked, and a 24 / 24-month non-compete ruler; the card footer reads labor_batch 6 rows to 4 issues (expired 1 / expiring 1) and labor_export 4 rows / 566 B / sha256 3fed842f...; all values come from samples/quickstart/expected/result.json">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-hero-en-light.webp" width="100%" alt="dsh-labor-contract banner: on the right, the nine-clause board produced by labor_check (present 9, attention 0, missing 0) above three scales — probation 3 / 6 months, probation pay 10800.00 / 12000.00 = 90.00% with the 80% floor marked, and a 24 / 24-month non-compete ruler; the card footer reads labor_batch 6 rows to 4 issues (expired 1 / expiring 1) and labor_export 4 rows / 566 B / sha256 3fed842f...; all values come from samples/quickstart/expected/result.json">
 </picture>
 
 # dsh-labor-contract
@@ -44,8 +44,8 @@ It checks **clause coverage, dates and ratios** only: everything runs on your ma
 - **Does not fit:** replacing a lawyer; deciding validity, penalties, equity, confidentiality or IP ownership; reading PDFs, scans or DOCX directly (text only); checking local minimum wage, social-insurance base or payroll tax.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-labor-contract-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-labor-contract-flow-v5-light.svg" width="100%" alt="dsh-labor-contract structure: a three-tier local review bench. 01 clause bench — the contract as plain read-only text goes through labor_check (R0); each of the nine required clauses passes two gates (keyword, concrete element) into present / attention / missing (quickstart: 9 / 0 / 0). 02 scales — the inclusive whole-month term gives the probation-cap staircase (under 3 gives 0, 3-11 gives 1, 12-35 gives 2, 36 or more and open-ended give 6); probation pay is compared in cents against the 80% floor (1080000 must stay at or above 960000, so exactly 80% passes); the non-compete clause is measured against the 24-month cap with a monthly-compensation prompt. 03 issue sheet — employees.csv (7 columns, 6 rows, as_of 2026-11-02) goes through labor_batch (R0) into four issues shown as measured versus threshold; labor_export (R1) writes those 4 rows as RFC 4180 CSV under $DSH_HOME/dsh-labor-contract/exports/labor-issues.csv and returns 566 B plus a sha256. Everything is local: no network, no model call, not legal advice">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-flow-v5-light.svg" width="100%" alt="dsh-labor-contract structure: a three-tier local review bench. 01 clause bench — the contract as plain read-only text goes through labor_check (R0); each of the nine required clauses passes two gates (keyword, concrete element) into present / attention / missing (quickstart: 9 / 0 / 0). 02 scales — the inclusive whole-month term gives the probation-cap staircase (under 3 gives 0, 3-11 gives 1, 12-35 gives 2, 36 or more and open-ended give 6); probation pay is compared in cents against the 80% floor (1080000 must stay at or above 960000, so exactly 80% passes); the non-compete clause is measured against the 24-month cap with a monthly-compensation prompt. 03 issue sheet — employees.csv (7 columns, 6 rows, as_of 2026-11-02) goes through labor_batch (R0) into four issues shown as measured versus threshold; labor_export (R1) writes those 4 rows as RFC 4180 CSV under $DSH_HOME/dsh-labor-contract/exports/labor-issues.csv and returns 566 B plus a sha256. Everything is local: no network, no model call, not legal advice">
 </picture>
 
 ## Three-step setup
@@ -121,9 +121,9 @@ Reproduce the bundled sample and compare with the golden file:
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-labor-contract quickstart terminal output](docs/assets/quickstart.png)
+![dsh-labor-contract quickstart terminal output](https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/quickstart.png)
 
-![dsh-labor-contract quickstart terminal output](docs/assets/dsh-labor-contract-demo.gif)
+![dsh-labor-contract quickstart terminal output](https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-demo.gif)
 
 *The animated version of the same run.*
 
