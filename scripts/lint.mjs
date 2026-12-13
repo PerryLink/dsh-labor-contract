@@ -44,11 +44,11 @@ for (const entry of [
 }
 
 const readmeZh = read('README.md')
-const readme = read('README.en.md')
+const readme = read('README-en.md')
 const troubleshooting = read('TROUBLESHOOTING.md')
 for (const [label, text, patterns] of [
   ['README.md', readmeZh, [/它是什么/, /适合[\s\S]*不适合/, /输入/, /输出/, /示例/, /权限/, /^#{2,3}\s*FAQ/m, new RegExp(pkg.version.replace(/\./g, '\\.'))]],
-  ['README.en.md', readme, [/What it is/i, /Fit/i, /Input/i, /Output/i, /Example|Quick start/i, /Permission/i, /FAQ/i, new RegExp(pkg.version.replace(/\./g, '\\.'))]],
+  ['README-en.md', readme, [/What it is/i, /Fit/i, /Input/i, /Output/i, /Example|Quick start/i, /Permission/i, /FAQ/i, new RegExp(pkg.version.replace(/\./g, '\\.'))]],
 ]) {
   for (const pattern of patterns) check(pattern.test(text), `${label} is missing section matching ${pattern}`)
 }
