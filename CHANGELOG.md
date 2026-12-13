@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-labor-contract-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `labor_check` / `labor_batch` / `labor_export` output on the shipped synthetic contract and employee CSV (9 clauses present / 0 attention / 0 missing; probation 3 months against the 6-month cap; probation pay 90.00%; batch 6 people → 4 issues: 1 expired, 1 expiring, 1 over the probation cap, 1 below the 80% floor; 4-row issue CSV). `capture.json` and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines (zh / en / es / pt / hi) synced to 0.2.9 (the Spanish / Portuguese / Hindi versions previously still read 0.2.1). Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.2.8] - 2026-12-13
 
 ### Changed

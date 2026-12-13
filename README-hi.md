@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-hero-en-light.webp" width="100%" alt="dsh-labor-contract बैनर: दाईं ओर labor_check का नौ-क्लॉज़ बोर्ड (present 9, attention 0, missing 0) और उसके नीचे तीन मापदंड — परिवीक्षा 3 / 6 महीने, परिवीक्षा वेतन 10800.00 / 12000.00 = 90.00% जिसमें 80% की सीमा अंकित है, और 24 / 24 महीने की गैर-प्रतिस्पर्धा रेखा; कार्ड के नीचे labor_batch 6 पंक्तियाँ से 4 मुद्दे (समाप्त 1 / समाप्त होने वाले 1) और labor_export 4 पंक्तियाँ / 566 B / sha256 3fed842f...; मान samples/quickstart/expected/result.json से लिए गए हैं">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-tool-card-2026-12-13.png" width="100%" alt="dsh-labor-contract का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में labor_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल की वास्तविक आउटपुट रिपोर्ट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>labor_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना श्रम-अनुबंध का पाठ और आउटपुट में टूल द्वारा वास्तविक रूप से लौटाया गया क्लॉज़-जाँच सारांश (9 क्लॉज़ मौजूद / 0 ध्यान देने योग्य / 0 गुम; परिवीक्षा 3 महीने, 6 महीने की सीमा के भीतर; परिवीक्षा वेतन 90.00%); उसी टर्न में <code>labor_batch</code> और <code>labor_export</code> की वास्तविक कॉल भी हैं। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-labor-contract
 
@@ -342,7 +341,9 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-वर्तमान संस्करण `0.2.1` · 32 परीक्षण पास (`node --test test/*.test.mjs`)। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनती हैं (Python/Pillow; hero बैनर 1440x576 का zh/en x हल्का/गहरा webp है, संरचना आरेख 1100x660 का हाथ से लिखा गया SVG है जो हल्के और गहरे दोनों रूपों में आता है, और उसके आँकड़े quickstart गोल्डन फ़ाइल से पढ़े जाते हैं) और कभी भी दोबारा चलाई जा सकती हैं।
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-labor-contract-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
+
+वर्तमान संस्करण `0.2.9` · 32 परीक्षण पास (`node --test test/*.test.mjs`)। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनती हैं (Python/Pillow; hero बैनर 1440x576 का zh/en x हल्का/गहरा webp है, संरचना आरेख 1100x660 का हाथ से लिखा गया SVG है जो हल्के और गहरे दोनों रूपों में आता है, और उसके आँकड़े quickstart गोल्डन फ़ाइल से पढ़े जाते हैं) और कभी भी दोबारा चलाई जा सकती हैं।
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `labor`, `contract`, `hr`, `probation`, `compliance`, `perrylink`
 

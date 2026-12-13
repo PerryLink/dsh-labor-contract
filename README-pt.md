@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-hero-en-light.webp" width="100%" alt="Banner do dsh-labor-contract: à direita, o painel das nove cláusulas do labor_check (present 9, attention 0, missing 0) sobre três escalas — período de experiência 3 / 6 meses, salário de experiência 10800.00 / 12000.00 = 90.00% com o piso de 80% marcado, e uma régua de não concorrência de 24 / 24 meses; o rodapé do cartão resume labor_batch 6 linhas para 4 problemas (vencidos 1 / a vencer 1) e labor_export 4 linhas / 566 B / sha256 3fed842f...; os valores vêm de samples/quickstart/expected/result.json">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-labor-contract: a chamada labor_check expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de saída real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>labor_check</code> — o texto do contrato de trabalho de amostra como entrada e o resumo real de verificação de cláusulas que a ferramenta devolveu como saída (9 cláusulas presentes / 0 a tratar / 0 ausentes; período de experiência de 3 meses face ao limite de 6; salário de experiência 90,00%); o mesmo turno incluí também as chamadas reais a <code>labor_batch</code> e <code>labor_export</code>. A sessão é um fixture construído a partir das saídas reais da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-labor-contract
 
@@ -344,7 +343,9 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Versão atual `0.2.1` · 32 testes passam (`node --test test/*.test.mjs`). As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python/Pillow; o banner hero é um webp de 1440x576 em zh/en x claro/escuro, o diagrama de estrutura é um SVG escrito à mão de 1100x660 nas variantes clara e escura, e seus números vêm do arquivo dourado do quickstart) e pode ser reexecutado a qualquer momento.
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-labor-contract-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
+
+Versão atual `0.2.9` · 32 testes passam (`node --test test/*.test.mjs`). As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python/Pillow; o banner hero é um webp de 1440x576 em zh/en x claro/escuro, o diagrama de estrutura é um SVG escrito à mão de 1100x660 nas variantes clara e escura, e seus números vêm do arquivo dourado do quickstart) e pode ser reexecutado a qualquer momento.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `labor`, `contract`, `hr`, `probation`, `compliance`, `perrylink`
 

@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-hero-zh-light.webp" width="100%" alt="dsh-labor-contract 横幅：右侧是 labor_check 的九项必备条款记分板（命中 9 / 待补 0 / 缺失 0），下方三条量尺——试用期 3 / 6 个月、试用期工资 10800.00 ÷ 12000.00 = 90.00%（80% 下限用虚线标出）、竞业限制 24 / 24 个月；卡片底部是 labor_batch 6 行 → 4 个问题（已过期 1 / 90 天内 1）与 labor_export 4 行 / 566 B / sha256 3fed842f…；数值取自 samples/quickstart/expected/result.json">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-labor-contract/main/docs/assets/dsh-labor-contract-tool-card-2026-12-13.png" width="100%" alt="dsh-labor-contract 真实工具结果卡片：DeepSeek Harness Web UI 中 labor_check 工具调用展开后的输入参数与真实输出报告">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>labor_check</code> 工具结果的真实渲染——输入为样例劳动合同正文，输出为工具真实返回的条款体检摘要（9 项齐全 / 0 待补 / 0 缺失；试用期 3 个月未超 6 个月上限；试用期工资 90.00%）；同一轮里还有 <code>labor_batch</code> 与 <code>labor_export</code> 的真实调用。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-labor-contract
 
@@ -333,7 +332,9 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-当前版本 `0.2.7` · 32 项测试通过（`node --test test/*.test.mjs`）。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python/Pillow；hero 横幅为 1440×576 的中英 × 深浅四版 webp，结构图为 1100×660 手写 SVG 的深浅双版，数值直接读自 quickstart 金标），可重复执行。
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-labor-contract-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
+
+当前版本 `0.2.9` · 32 项测试通过（`node --test test/*.test.mjs`）。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python/Pillow；hero 横幅为 1440×576 的中英 × 深浅四版 webp，结构图为 1100×660 手写 SVG 的深浅双版，数值直接读自 quickstart 金标），可重复执行。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `labor`, `contract`, `hr`, `probation`, `compliance`, `perrylink`
 
