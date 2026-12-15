@@ -160,3 +160,10 @@ test('batchCheck is deterministic without a simulated clock', async () => {
   const implicit = batchCheck(sampleCsv)
   assert.match(implicit.as_of, /^\d{4}-\d{2}-\d{2}$/)
 })
+
+test('characters after a closing CSV quote are rejected', async () => {
+  await assert.rejects(
+    () => batch(`${HEADER}"甲（合成）"x,工程师,2026-01-01,2026-12-31,1,8000,8000\n`),
+    /E_LABOR_CSV_ROW/,
+  )
+})

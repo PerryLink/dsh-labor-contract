@@ -15,10 +15,10 @@ Un plugin de revisión de contratos puramente local para RR. HH. y operaciones l
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-labor-contract?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-labor-contract)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-labor-contract/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-labor-contract/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-labor-contract?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-labor-contract/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-labor-contract?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-labor-contract)
@@ -296,7 +296,7 @@ No. Las tres herramientas son código local: sin red, sin subida, sin llamadas a
 - **El 80% compara dos importes del contrato:** el salario mínimo local, la base de seguridad social, los impuestos y la base antes/después de impuestos quedan fuera de alcance.
 - **La no competencia es solo un aviso:** sin prueba de razonabilidad de alcance, geografía o puesto.
 - **La ventana de 90 días es local:** no es un plazo legal de preaviso.
-- **El CSV solo usa comillas RFC 4180:** sin saneado de prefijos de fórmula de Excel; no abras CSV de origen desconocido directamente en Excel.
+- El CSV exportado aplica comillas RFC 4180 y neutraliza prefijos de fórmula de Excel con un `'` inicial (los números simples permanecen numéricos).
 - **Solo muestras públicas/sintéticas:** alpha/parcial, not counted, sin declaración de GA ni de producción.
 
 ## Evidencia de aceptación
@@ -322,7 +322,7 @@ Los accesorios públicos/sintéticos viven en `samples/quickstart/`; `ACCEPTANCE
 
 | Superficie | Estado |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | Plataformas | Todas; solo archivos locales |
 | Datos | Sin red, sin llamadas a modelos, sin subida |

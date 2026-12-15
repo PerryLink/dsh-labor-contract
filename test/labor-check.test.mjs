@@ -145,3 +145,8 @@ test('term parsing accepts Chinese and ISO dates and rejects impossible dates', 
   assert.equal(impossible.term.months, null)
   assert.equal(impossible.probation.status, 'unknown')
 })
+
+test('two-digit Chinese numerals are parsed for probation length', async () => {
+  const result = await check(contract('本合同期限为三年，试用期为二十四个月。'))
+  assert.equal(result.probation.months, 24)
+})

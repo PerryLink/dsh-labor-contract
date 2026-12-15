@@ -96,3 +96,9 @@ test('the default export filename is a dated safe component', async (t) => {
   const result = await tools['labor_export'].execute({ issues: [ISSUE] }, exec)
   assert.match(path.basename(result.path), /^labor-issues-\d{8}\.csv$/)
 })
+
+test('toCsv neutralizes formula prefixes but keeps plain numbers', () => {
+  assert.equal(toCsv([['=1+1']]), "'=1+1\n")
+  assert.equal(toCsv([['@cmd']]), "'@cmd\n")
+  assert.equal(toCsv([['-1.5']]), '-1.5\n')
+})

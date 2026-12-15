@@ -304,11 +304,16 @@ const CN_NUMERALS: Record<string, number> = {
 
 function parseCount(raw: string): number | null {
   if (/^\d+(?:\.\d+)?$/.test(raw)) return Number(raw)
+  if (!/^[零一二两三四五六七八九十]+$/.test(raw) || raw.length > 3) return null
   if (raw === '十') return 10
-  if (raw.length === 2 && raw[0] === '十' && CN_NUMERALS[raw[1]!] !== undefined) return 10 + CN_NUMERALS[raw[1]!]!
-  if (raw.length === 2 && raw[1] === '十' && CN_NUMERALS[raw[0]!] !== undefined) return CN_NUMERALS[raw[0]!]! * 10
-  if (raw.length === 1 && CN_NUMERALS[raw] !== undefined) return CN_NUMERALS[raw]!
-  return null
+  const tenIndex = raw.indexOf('十')
+  if (tenIndex < 0) return raw.length === 1 ? CN_NUMERALS[raw] ?? null : null
+  // 0-99: 十, 十X, X十, X十Y. More than one 十 or >2 digits outside the pattern is rejected.
+  if (raw.indexOf('十', tenIndex + 1) >= 0 || tenIndex > 1 || raw.length - tenIndex > 2) return null
+  const tens = tenIndex === 0 ? 1 : CN_NUMERALS[raw.slice(0, tenIndex)]
+  const ones = tenIndex + 1 < raw.length ? CN_NUMERALS[raw.slice(tenIndex + 1)] : 0
+  if (tens === undefined || ones === undefined) return null
+  return tens * 10 + ones
 }
 
 const PROBATION_MENTION = /试用期(?:为|是|：|:)?\s*(?:人民币)?\s*(\d+(?:\.\d+)?|[一二两三四五六七八九十]{1,3})\s*(个月|月|日|天|年)/
@@ -572,6 +577,7 @@ export function parseCsv(text: string): string[][] {
   let row: string[] = []
   let cell = ''
   let quoted = false
+  let quoteClosed = false
   for (let i = 0; i < source.length; i += 1) {
     const ch = source[i]!
     if (quoted) {
@@ -580,23 +586,28 @@ export function parseCsv(text: string): string[][] {
         i += 1
       } else if (ch === '"') {
         quoted = false
+        quoteClosed = true
       } else {
         cell += ch
       }
       continue
     }
+    if (quoteClosed && ch !== ',' && ch !== '\n' && ch !== '\r') throw new LaborError('E_LABOR_CSV_ROW', 'unexpected character after closing quote')
     if (ch === '"' && cell.trim() === '') {
       quoted = true
     } else if (ch === ',') {
       row.push(cell.trim())
       cell = ''
+      quoteClosed = false
     } else if (ch === '\n') {
       row.push(cell.trim())
       rows.push(row)
       row = []
       cell = ''
+      quoteClosed = false
     } else if (ch === '\r') {
       // normalized by the next \n or ignored at EOF
+      quoteClosed = false
     } else {
       cell += ch
     }

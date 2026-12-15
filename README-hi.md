@@ -15,10 +15,10 @@ HR और कानूनी संचालन के लिए पूरी �
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-labor-contract?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-labor-contract)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-labor-contract/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-labor-contract/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-labor-contract?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-labor-contract/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-labor-contract?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-labor-contract)
@@ -294,7 +294,7 @@ employee,position,contract_start,contract_end,probation_months,monthly_salary,pr
 - **80% केवल अनुबंध की दो राशियाँ देखता है:** स्थानीय न्यूनतम वेतन, सामाजिक-सुरक्षा आधार, कर और कर-पूर्व/पश्चात आधार दायरे से बाहर हैं।
 - **गैर-प्रतिस्पर्धा केवल संकेत है:** दायरा, भूगोल या भूमिका की तर्कसंगतता की जाँच नहीं।
 - **90-दिन विंडो लोकल डिफ़ॉल्ट है:** कानूनी नोटिस अवधि नहीं।
-- **CSV केवल RFC 4180 उद्धरण:** Excel फ़ॉर्मूला-प्रीफ़िक्स सैनिटाइज़ेशन नहीं; अज्ञात स्रोत की CSV सीधे Excel में न खोलें।
+- निर्यातित CSV RFC 4180 उद्धरण करता है और Excel सूत्र उपसर्गों को प्रारंभिक `'` से न्यूट्रल करता है (सादे अंक वैसे ही रहते हैं)।
 - **केवल सार्वजनिक/सिंथेटिक नमूने:** alpha/आंशिक, not counted, GA या उत्पादन-तैयारी का दावा नहीं।
 
 ## स्वीकृति साक्ष्य
@@ -320,7 +320,7 @@ employee,position,contract_start,contract_end,probation_months,monthly_salary,pr
 
 | सतह | स्थिति |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | प्लेटफ़ॉर्म | सभी; केवल लोकल फ़ाइलें |
 | डेटा | बिना नेटवर्क, बिना मॉडल कॉल, बिना अपलोड |
