@@ -10,7 +10,7 @@
 
 Un plugin de revisión de contratos puramente local para RR. HH. y operaciones legales: nueve cláusulas obligatorias, límite del periodo de prueba, suelo del 80% del salario de prueba, vencimiento por lotes y aviso de compensación por no competencia, con exportación CSV firmada con sha256 — sin red, sin llamadas a modelos y sin asesoramiento jurídico.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -345,7 +345,7 @@ node scripts/gate.mjs
 
 El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-labor-contract-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
-Versión actual `0.2.10` · 32 pruebas superadas (`node --test test/*.test.mjs`). Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python/Pillow; el banner hero es un webp de 1440x576 en zh/en x claro/oscuro, el diagrama de estructura es un SVG escrito a mano de 1100x660 en variantes clara y oscura, y sus cifras se leen del archivo dorado del quickstart) y puede reejecutarse en cualquier momento.
+Versión actual `0.2.11` · 32 pruebas superadas (`node --test test/*.test.mjs`). Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python/Pillow; el banner hero es un webp de 1440x576 en zh/en x claro/oscuro, el diagrama de estructura es un SVG escrito a mano de 1100x660 en variantes clara y oscura, y sus cifras se leen del archivo dorado del quickstart) y puede reejecutarse en cualquier momento.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `labor`, `contract`, `hr`, `probation`, `compliance`, `perrylink`
 
