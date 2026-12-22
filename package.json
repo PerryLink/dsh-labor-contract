@@ -1,6 +1,6 @@
 {
   "name": "dsh-labor-contract",
-  "version": "0.2.13",
+  "version": "0.2.14",
   "description": "Review labor contract required clauses, probation caps, and probation pay ratios locally; batch-check contract dates and export a structured CSV issue list.",
   "type": "module",
   "main": "./lib/plugin/index.js",
