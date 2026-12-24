@@ -5,7 +5,7 @@
 [中文](README.md) · [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Zero runtime dependencies, local plain-text/CSV only, no network calls
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Zero runtime dependencies, local plain-text/CSV only, no network calls
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -83,7 +83,7 @@ Nenhuma chave de configuração Schemastery é necessária. Defina `DSH_HOME` pa
 
 | Dimensão | Requisito |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | Dependências de execução | Nenhuma (zero dependências de execução) |
 | Plataforma | Qualquer ambiente executando DSH (ESM puro) |
