@@ -42,6 +42,8 @@ node samples/quickstart/run.mjs --check
 
 卸载命令：`dsh plugin --profile web remove dsh-labor-contract`。
 
+**首跑对话示例**：*「用 `labor_check` 核查这份劳动合同草稿，列出 9 项必备条款缺项、试用期上限与试用期工资是否达标。」*
+
 ## 核心能力
 
 - **9 项必备条款逐项核查**：`labor_check` 将合同必备条款归类为 `present`、`attention` 或 `missing`，并附带 `disclaimer_zh` 声明。

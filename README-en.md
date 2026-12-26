@@ -42,6 +42,8 @@ node samples/quickstart/run.mjs --check
 
 Uninstall with `dsh plugin --profile web remove dsh-labor-contract`.
 
+**First-run chat prompt:** *"Review this employment contract draft with `labor_check` for the 9 mandatory clauses, statutory probation cap, and 80% probation pay floor."*
+
 ## Core Capabilities
 
 - **9 Mandatory Clause Checks**: `labor_check` classifies each statutory clause as `present`, `attention`, or `missing` and attaches `disclaimer_zh`.
