@@ -20,7 +20,7 @@ export function createTools(deps: ToolDeps) {
   const check = defineTool({
     name: 'labor_check',
     description:
-      'Review one labor contract text: coverage of nine required clauses (term, duties, location, hours, pay, social insurance, protection, termination, dispute), probation cap by contract term, probation pay vs the 80% floor, and a non-compete compensation prompt. Read-only; flags only, not legal advice.',
+      'Review one labor contract text: coverage of nine required clauses (term, duties, location, hours, pay, social insurance, protection, termination, dispute), probation cap by contract term…',
     parameters: {
       text: { type: 'string', required: true },
     },
@@ -115,6 +115,7 @@ export function createTools(deps: ToolDeps) {
         )
       },
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return checkContract(args.text)
     },
@@ -123,7 +124,7 @@ export function createTools(deps: ToolDeps) {
   const batch = defineTool({
     name: 'labor_batch',
     description:
-      'Batch-check a labor-contract CSV (employee,position,contract_start,contract_end,probation_months,monthly_salary[,probation_salary]): probation over the legal cap, contract expired / expiring within 90 days of as_of, and probation pay below 80% of the agreed wage. Read-only; issues only.',
+      'Batch-check a labor-contract CSV (employee,position,contract_start,contract_end,probation_months,monthly_salary[,probation_salary]): probation over the legal cap, contract expired / expiring…',
     parameters: {
       csv: { type: 'string', required: true },
       as_of: { type: 'string' },
@@ -182,6 +183,7 @@ export function createTools(deps: ToolDeps) {
           `labor_batch: ${value.rows} row(s), ${value.issues.length} issue(s), ${value.summary.expired} expired / ${value.summary.expiring} expiring as of ${value.as_of}`,
         ),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return batchCheck(args.csv, args.as_of)
     },
